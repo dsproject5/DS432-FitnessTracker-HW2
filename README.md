@@ -49,14 +49,14 @@ python test_api.py
 
 ## Public deployment
 
-**Render:** <http://ds432-fitnesstracker-hw2-whpg.onrender.com/>
+**Render:** <http://ds432-fitnesstracker-hw2-whpg.onrender.com>
 
 Render builds the app with `pip install -r requirements.txt` and starts it with `gunicorn app:app`. The health check path is `/health`.
 
 With the project dependencies installed, run these public endpoint checks:
 
 ```powershell
-python test_api.py https://ds432-fitnesstracker-hw2-whpg.onrender.com/
+python test_api.py https://ds432-fitnesstracker-hw2-whpg.onrender.com
 ```
 
 Verified on 10 December 2026: `GET /health` returned HTTP 200 with `model_loaded: true`. A valid `POST /predict` returned HTTP 200 and `Maintenance`; the same request with age 120 returned HTTP 400.
