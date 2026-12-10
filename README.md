@@ -49,7 +49,7 @@ python test_api.py
 
 ## Public deployment
 
-**Render:** <https://ds432-fitnesstracker-hw2.onrender.com>
+**Render:**  
 
 Render builds the app with `pip install -r requirements.txt` and starts it with `gunicorn app:app`. The health check path is `/health`.
 
