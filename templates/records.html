@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved Records - FitnessTracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- PART 1: Header and navigation -->
+  <header>
+    <h1>FitnessTracker</h1>
+    <p>Check your BMI, find out how many calories you need, and get a simple diet and workout plan to start with.</p>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('records') }}">Saved Records</a></li></ul>
+    </nav>
+  </header>
+
+
+  <main><section id="result-section"><h2>Latest Prediction</h2>
+  {% if records %}
+    {% set latest = records[0] %}
+    <p>Assessment #{{ latest.id }} saved successfully.</p>
+    <ul class="result">
+      <li>BMI: <span>{{ latest.bmi }}</span> ({{ latest.category }})</li>
+      <li>Daily calories: <span>{{ latest.calories }}</span> kcal</li>
+      <li>Predicted diet: <span>{{ latest.diet }}</span></li>
+      <li>Workout: <span>{{ latest.workout }}</span></li>
+    </ul>
+  {% else %}<p>No saved records yet.</p>{% endif %}
+  <p class="note">Synthetic demonstration model; not medical advice.</p>
+  </section>
+  <section id="records"><h2>Saved Assessment Records</h2>
+  <p>Total saved records: {{ records|length }}</p>
+  <div class="scroll"><table><caption>Assessments from SQLite</caption>
+  <thead><tr><th>ID</th><th>Age</th><th>Gender</th><th>Height (cm)</th><th>Weight (kg)</th>
+  <th>Activity</th><th>BMI</th><th>Category</th><th>Calories</th><th>Predicted Diet</th><th>Workout</th></tr></thead>
+  <tbody>{% for record in records %}<tr>
+  <td>{{ record.id }}</td><td>{{ record.age }}</td><td>{{ record.gender }}</td>
+  <td>{{ record.height }}</td><td>{{ record.weight }}</td><td>{{ record.activity }}</td>
+  <td>{{ record.bmi }}</td><td>{{ record.category }}</td><td>{{ record.calories }}</td>
+  <td>{{ record.diet }}</td><td>{{ record.workout }}</td>
+  </tr>{% else %}<tr><td colspan="11">No saved records yet.</td></tr>{% endfor %}</tbody>
+  </table></div></section></main>
+  <!-- PART 7: Footer with group identification -->
+  <footer>
+    <p>&copy; 2026 FitnessTracker | DS432: Web Development for Data Science | Taibah University</p>
+    <p>Group: Group 01 | Members: Yomna Ahmed Sidi - 4451143, Deema Waleed Alrajeh - 4451608, Rama Abdul Aziz Arabi - 4455085, Sara Abdulrahim ALErwi - 4452362, Danh Osama Alnoman - 4452901, Joud Khalid AlHarbi - 4450766</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

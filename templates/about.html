@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - FitnessTracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Header and navigation -->
+  <header>
+    <h1>About FitnessTracker</h1>
+    <p>
+      FitnessTracker is a web prototype that helps people understand their weight category and daily
+      calorie needs. The user enters a few personal details, and the page calculates their BMI, estimates
+      their daily calories, and suggests a diet direction and a matching workout plan.
+    </p>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('records') }}">Saved Records</a></li></ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Problem Statement -->
+    <section id="problem">
+      <h2>Problem Statement</h2>
+      <p>
+        Many people want to become healthier but do not know where to begin. They are not sure whether
+        their weight is in a healthy range, how many calories they need each day, or what kind of diet
+        and exercise would suit them. Online information is scattered and often too general, so it is hard
+        to turn it into a plan that fits one person. FitnessTracker brings these basic estimates together
+        in one simple interface.
+      </p>
+    </section>
+
+    <!-- Target Users -->
+    <section id="users">
+      <h2>Target Users</h2>
+      <ul>
+        <li>Beginners who are just starting their fitness journey and need an easy first step.</li>
+        <li>Students and young adults who want to understand their BMI and daily calories.</li>
+        <li>People who want to lose weight, maintain their weight, or gain weight in a healthy way.</li>
+      </ul>
+    </section>
+
+    <!-- Project Objective -->
+    <section id="objective">
+      <h2>Project Objective</h2>
+      <p>The goal is to build a simple website where a person enters a few details and instantly sees:</p>
+      <ul>
+        <li>Their BMI and whether it is underweight, normal, overweight, or obese.</li>
+        <li>Their estimated daily calorie needs.</li>
+        <li>A diet direction: eat less (calorie deficit), stay the same (maintenance), or eat more (calorie surplus).</li>
+        <li>A workout plan that matches the diet direction.</li>
+      </ul>
+      <p>
+        Flask now handles the form and stores valid assessments in SQLite. A saved machine learning model predicts the diet direction.
+      </p>
+    </section>
+
+    <!-- Inputs Used by the Prototype -->
+    <section id="inputs">
+      <h2>Inputs Used by the Prototype</h2>
+      <ul>
+        <li><strong>Age (years):</strong> number input, required. Used to estimate daily calories.</li>
+        <li><strong>Height (cm):</strong> number input, required. Used for BMI and daily calories.</li>
+        <li><strong>Weight (kg):</strong> number input, required. Used for BMI and daily calories.</li>
+        <li><strong>Gender:</strong> select list, required. Men and women burn calories differently, so this makes the estimate closer.</li>
+        <li><strong>Activity level:</strong> select list, optional (default: Sedentary). The more active a person is, the more calories they need. If it is skipped, we assume Sedentary so the calories are not overestimated.</li>
+      </ul>
+    </section>
+
+    <!-- Expected Output -->
+    <section id="output">
+      <h2>Expected Output</h2>
+      <p>When the user fills the form correctly and presses the button, the page shows:</p>
+      <ul>
+        <li>Their BMI value and category (underweight, normal, overweight, or obese).</li>
+        <li>Their estimated daily calories.</li>
+        <li>A diet direction: calorie deficit, maintenance, or calorie surplus.</li>
+        <li>A workout plan that fits the diet direction.</li>
+      </ul>
+    </section>
+
+    <!-- How Results Are Produced -->
+    <section id="how-results">
+      <h2>How Results Are Produced</h2>
+      <p>
+        BMI and calories use the calculations from the first version. A trained logistic regression pipeline predicts the diet direction from age, height, weight, gender and activity. The dataset is synthetic and the workout text follows the predicted diet direction. This is a classroom demonstration, not medical advice.
+      </p>
+    </section>
+
+    <!-- Group Members -->
+    <section id="members">
+      <h2>Group Members</h2>
+      <ul>
+        <li>Yomna Ahmed Sidi - 4451143</li>
+        <li>Deema Waleed Alrajeh - 4451608</li>
+        <li>Rama Abdul Aziz Arabi - 4455085</li>
+        <li>Sara Abdulrahim ALErwi - 4452362</li>
+        <li>Danh Osama Alnoman - 4452901</li>
+        <li>Joud Khalid AlHarbi - 4450766</li>
+      </ul>
+    </section>
+
+
+  </main>
+
+  <!-- Footer with group identification -->
+  <footer>
+    <p>&copy; 2026 FitnessTracker | DS432: Web Development for Data Science | Taibah University</p>
+    <p>Group: Group 01 | Members: Yomna Ahmed Sidi - 4451143, Deema Waleed Alrajeh - 4451608, Rama Abdul Aziz Arabi - 4455085, Sara Abdulrahim ALErwi - 4452362, Danh Osama Alnoman - 4452901, Joud Khalid AlHarbi - 4450766</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

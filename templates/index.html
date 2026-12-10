@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitnessTracker - BMI, Calories and Plan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- PART 1: Header and navigation -->
+  <header>
+    <h1>FitnessTracker</h1>
+    <p>Check your BMI, find out how many calories you need, and get a simple diet and workout plan to start with.</p>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('records') }}">Saved Records</a></li></ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PART 2: Project introduction and image -->
+    <section id="intro">
+      <h2>Project Introduction</h2>
+      <p>
+        FitnessTracker is a small fitness website we built for our Web Development course. You enter your age,
+        height, weight and gender, and you can also choose how active you are. It works out your BMI,
+        tells you if you are underweight, normal, overweight or obese, estimates how many calories you need
+        each day, and then suggests whether to eat less, the same or more, with a workout plan to match.
+      </p>
+      <p>
+        Flask receives the form, predicts a diet direction with a trained demonstration model, and saves the assessment in SQLite.
+      </p>
+      <figure>
+        <img src="{{ url_for('static', filename='images/project-image.svg') }}" alt="Illustration of a BMI gauge with underweight, normal, overweight and obese ranges, next to a calorie flame and a heart with a pulse line">
+        <figcaption>Healthy habits start with knowing your numbers.</figcaption>
+      </figure>
+    </section>
+
+    <!-- PART 3: Input form (data-entry area) -->
+    <section id="calculator">
+      <h2>Enter Your Details</h2>
+      <p>Fields marked with * are required. If you skip the activity level, we assume Sedentary.</p>
+
+      <form id="fitness-form" action="{{ url_for('save_record') }}" method="post" novalidate>
+
+        <div class="field">
+          <label for="age">Age (years) *</label>
+          <input id="age" name="age" value="{{ values.get('age', '') }}" type="number" placeholder="e.g. 22">
+        </div>
+
+        <div class="field">
+          <label for="height">Height (cm) *</label>
+          <input id="height" name="height" value="{{ values.get('height', '') }}" type="number" placeholder="e.g. 170">
+        </div>
+
+        <div class="field">
+          <label for="weight">Weight (kg) *</label>
+          <input id="weight" name="weight" value="{{ values.get('weight', '') }}" type="number" step="0.1" placeholder="e.g. 68.5">
+        </div>
+
+        <div class="field">
+          <label for="gender">Gender *</label>
+          <select id="gender" name="gender">
+            <option value="male" {% if values.get('gender', 'male') == 'male' %}selected{% endif %}>Male</option>
+            <option value="female" {% if values.get('gender', 'male') == 'female' %}selected{% endif %}>Female</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="activity">How active are you? (optional)</label>
+          <select id="activity" name="activity">
+            <option value="sedentary" {% if values.get('activity', 'sedentary') == 'sedentary' %}selected{% endif %}>Sedentary (little or no exercise)</option>
+            <option value="light" {% if values.get('activity', 'sedentary') == 'light' %}selected{% endif %}>Light (exercise 1-3 days/week)</option>
+            <option value="moderate" {% if values.get('activity', 'sedentary') == 'moderate' %}selected{% endif %}>Moderate (exercise 3-5 days/week)</option>
+            <option value="active" {% if values.get('activity', 'sedentary') == 'active' %}selected{% endif %}>Active (exercise 6-7 days/week)</option>
+          </select>
+        </div>
+
+        <!-- Show errors from the server. -->
+        <p id="error-message" class="error" role="alert">{{ error or "" }}</p>
+
+        <button id="calculate-btn" type="submit">Calculate My Plan</button>
+      </form>
+    </section>
+
+    <section id="result-section">
+      <h2>Prediction Result</h2>
+      <p>Your result appears on Saved Records after a valid submission.</p>
+      <p class="note">The diet direction comes from a model trained on synthetic demonstration data.
+      BMI and calories are calculated estimates. This classroom demonstration is not medical advice.</p>
+    </section>
+
+    <!-- PART 5: How It Works (project information) -->
+    <section id="how-it-works">
+      <h2>How It Works</h2>
+      <ol>
+        <li><strong>Enter your details.</strong> Add your age, height and weight, choose your gender, and pick your activity level if you want.</li>
+        <li><strong>We calculate your BMI.</strong> It is your weight in kg divided by your height in meters squared. Under 18.5 is underweight, 18.5 to 24.9 is normal, 25 to 29.9 is overweight, and 30 or more is obese.</li>
+        <li><strong>We estimate your daily calories.</strong> This depends on your age, height, weight, gender and how active you are.</li>
+        <li><strong>You get a plan.</strong> The trained model predicts a diet direction using your form inputs. Flask saves the result and shows it on Saved Records.</li>
+      </ol>
+    </section>
+
+    <section id="records"><h2>Assessment Records</h2>
+      <p><a href="{{ url_for('records') }}">View assessments saved in the database</a>.</p>
+    </section>
+
+  </main>
+
+  <!-- PART 7: Footer with group identification -->
+  <footer>
+    <p>&copy; 2026 FitnessTracker | DS432: Web Development for Data Science | Taibah University</p>
+    <p>Group: Group 01 | Members: Yomna Ahmed Sidi - 4451143, Deema Waleed Alrajeh - 4451608, Rama Abdul Aziz Arabi - 4455085, Sara Abdulrahim ALErwi - 4452362, Danh Osama Alnoman - 4452901, Joud Khalid AlHarbi - 4450766</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+/* Global colors */
+:root {
+  --primary: #60a5fa;
+  --primary-dark: #1e3a5f;
+  --background: #f0f7ff;
+  --surface: #ffffff;
+  --border: #bfdbfe;
+  --text: #334155;
+  --heading: #172554;
+  --error: #dc2626;
+}
+
+/* General page styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  color: var(--heading);
+  line-height: 1.3;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2.2rem;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+p {
+  margin-top: 0;
+}
+
+/* Header */
+header {
+  padding: 30px 20px;
+  background-color: #dbeafe;
+  text-align: center;
+  border-bottom: 2px solid var(--border);
+}
+
+header p {
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+
+header h1 {
+  margin-bottom: 12px;
+}
+
+/* Navigation */
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 22px;
+  background-color: var(--primary-dark);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+nav a:hover {
+  background-color: var(--primary);
+  color: var(--heading);
+}
+
+/* Main content */
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+/* Sections */
+main section {
+  margin-bottom: 25px;
+  padding: 25px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+main section h2 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* Introduction image */
+#intro figure {
+  margin: 25px 0 0;
+  text-align: center;
+}
+
+#intro img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 0 auto;
+}
+
+#intro figcaption {
+  margin-top: 10px;
+  color: var(--primary-dark);
+  font-style: italic;
+}
+
+/* Lists */
+main section ul,
+main section ol {
+  padding-left: 25px;
+}
+
+main section li {
+  margin-bottom: 10px;
+}
+
+main section li::marker {
+  color: var(--primary-dark);
+}
+
+/* About page sections */
+#problem,
+#users,
+#objective,
+#inputs,
+#output,
+#how-results,
+#future,
+#members,
+#team {
+  border-left: 4px solid var(--primary);
+}
+
+/* Group members and team contribution */
+#members ul,
+#team ul {
+  padding-left: 25px;
+}
+
+#members li,
+#team li {
+  margin-bottom: 12px;
+}
+
+/* Tables: shared colors with the other CSS section */
+#records table {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+#records th {
+  background-color: #dbeafe;
+  color: var(--heading);
+}
+
+/* Footer */
+footer {
+  padding: 22px 20px;
+  background-color: var(--primary-dark);
+  color: white;
+  text-align: center;
+}
+
+footer p {
+  margin: 8px 0;
+}
+
+footer p:last-child {
+  font-size: 0.9rem;
+}
+
+/* Input form layout */
+#fitness-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#fitness-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#fitness-form input,
+#fitness-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+#calculate-btn,
+#error-message {
+  grid-column: 1 / -1;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  #fitness-form {
+    grid-template-columns: 1fr;
+  }
+}
+/* Calculate button */
+#calculate-btn {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#calculate-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Input focus */
+#fitness-form input:focus,
+#fitness-form select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Error message */
+#error-message {
+  margin: 0;
+  color: var(--error);
+  font-weight: bold;
+}
+
+#error-message:empty {
+  display: none;
+}
+
+/* Result message and simulation notice */
+#result-message {
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+#result-section .note {
+  padding: 12px;
+  border-left: 4px solid var(--primary);
+  line-height: 1.6;
+}
+
+/* Result items */
+#result-section .result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+#result-section .result li {
+  padding: 16px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#result-section .result span {
+  font-weight: bold;
+}
+
+/* Sample records table */
+#records .scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#records table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#records caption {
+  padding: 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+#records th,
+#records td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--primary);
+}
+
+#records th {
+  font-weight: bold;
+}
+
+
+#records td,
+#records th {
+  white-space: nowrap;
+}
+
+#records td:last-child {
+  white-space: normal;
+  min-width: 280px;
+}
+
+/* Mobile result layout */
+@media (max-width: 600px) {
+  #result-section .result {
+    grid-template-columns: 1fr;
+  }
+
+  #records th,
+  #records td {
+    padding: 8px;
+  }
+}
+#fitness-form input,
+#fitness-form select {
+  min-height: 48px;
+}
+/* Form and result colors */
+#fitness-form input,
+#fitness-form select {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+#calculate-btn {
+  background-color: var(--primary-dark);
+  color: var(--surface);
+}
+
+#calculate-btn:hover {
+  background-color: var(--primary);
+  color: var(--heading);
+}
+
+#result-section .note,
+#result-section .result li {
+  background-color: var(--background);
+}
+
+#result-section .result li,
+#records th,
+#records td {
+  border-color: var(--border);
+}
